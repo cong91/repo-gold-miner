@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "title": "TrendLab",
+    "description": "Dashboard and reports for the repo-gold-miner pipeline"
+  },
+  "brand": {
+    "name": "TrendLab"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "repos": "Hot Repos",
+    "blueprints": "Blueprints",
+    "report": "Master Report",
+    "validator": "Idea Validator"
+  },
+  "locale": {
+    "switchLabel": "Language",
+    "english": "English",
+    "vietnamese": "Vietnamese"
+  },
+  "common": {
+    "na": "N/A",
+    "noDescription": "No description",
+    "loading": "Loading...",
+    "error": "Error",
+    "status": "Status",
+    "progress": "Progress",
+    "message": "Message",
+    "viewRepos": "View Repos",
+    "viewBlueprints": "View Blueprints",
+    "openMasterReport": "Open Master Report",
+    "openGitHub": "Open GitHub",
+    "backToList": "← Back to list",
+    "backToBlueprints": "← Back to blueprints",
+    "verdict": "Verdict",
+    "reasons": "Reasons",
+    "repository": "Repository",
+    "language": "Language",
+    "openIssues": "Open Issues",
+    "created": "Created",
+    "topics": "Topics",
+    "factorScores": "Factor Scores",
+    "sort": "Sort",
+    "all": "All",
+    "print": "Print",
+    "exportPdf": "Export PDF",
+    "exportCsv": "Export CSV",
+    "noData": "No data available."
+  },
+  "verdicts": {
+    "doIt": "DO IT",
+    "maybe": "MAYBE",
+    "skip": "SKIP"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Pipeline overview for scan, viability, and blueprints from repo-gold-miner.",
+    "reposScanned": "Repos Scanned",
+    "currentHotReport": "Current output/hot-repos-report.json",
+    "buildNowCandidates": "Build-now candidates",
+    "needExtraValidation": "Need extra validation",
+    "lowViability": "Low viability for now",
+    "quickActions": "Quick Actions",
+    "quickActionsDesc": "Run the pipeline and jump to reports quickly.",
+    "lastScanTime": "Last Scan Time",
+    "lastScanTimeDesc": "Based on hot-repos-report generatedAt",
+    "verdictDistribution": "Viability Verdict Distribution",
+    "verdictDistributionDesc": "DO IT / MAYBE / SKIP",
+    "hotScoreCurve": "Hot Score Curve",
+    "hotScoreCurveDesc": "Hot score by rank",
+    "top8HotScore": "Top 8 by Hot Score",
+    "top8HotScoreDesc": "Quick glance at the strongest trending candidates"
+  },
+  "repos": {
+    "title": "Hot Repos",
+    "subtitle": "Sortable list merged from the hot report and viability report.",
+    "searchPlaceholder": "Search by repo name or description...",
+    "emptyFilter": "No repositories in this filter.",
+    "rank": "Rank",
+    "repo": "Repo",
+    "stars": "Stars",
+    "forks": "Forks",
+    "starGrowth24h": "Star Growth 24h",
+    "hotScore": "Hot Score",
+    "viability": "Viability"
+  },
+  "repoDetail": {
+    "stars": "Stars",
+    "forks": "Forks",
+    "growth24h": "Growth 24h",
+    "signalsScores": "Signals & Scores",
+    "signalsScoresDesc": "Viability breakdown by factor",
+    "hotScore": "Hot Score",
+    "viabilityScore": "Viability Score",
+    "monetizationModel": "Monetization Model",
+    "pushedAt": "Pushed At",
+    "viabilityRadar": "Viability Radar",
+    "viabilityRadarDesc": "Factor score breakdown",
+    "repositoryDesc": "Metadata and links",
+    "reasonsDesc": "Why this verdict was assigned",
+    "noReasons": "No reasons attached.",
+    "blueprint": "Blueprint",
+    "blueprintAvailable": "Rendered markdown blueprint",
+    "blueprintMissing": "No blueprint generated for this repo",
+    "blueprintMissingContent": "No blueprint content found."
+  },
+  "blueprints": {
+    "title": "Blueprints",
+    "subtitle": "SaaS blueprints generated in output/saas-blueprints.",
+    "empty": "No blueprints generated yet. Run a scan and make sure the verdict includes DO IT repos.",
+    "suggestedPricing": "Suggested pricing",
+    "techStack": "Tech stack",
+    "viewFull": "View full blueprint"
+  },
+  "blueprintDetail": {
+    "title": "Full Blueprint",
+    "description": "Rendered markdown from output/saas-blueprints"
+  },
+  "report": {
+    "title": "Master Report",
+    "subtitle": "Rendered output/master-report.md",
+    "cardTitle": "Report",
+    "cardDesc": "Market scan and viability executive summary",
+    "empty": "No master report found in the output folder."
+  },
+  "validator": {
+    "title": "Idea Validator",
+    "subtitle": "Submit one GitHub repository URL. TrendLab evaluates viability asynchronously.",
+    "loadingJob": "Loading job...",
+    "submitTitle": "Submit GitHub Repository URL",
+    "submitDesc": "Paste a URL like https://github.com/vercel/next.js",
+    "submitPlaceholder": "https://github.com/owner/repo",
+    "evaluate": "Evaluate",
+    "submitting": "Submitting...",
+    "inputRequired": "Please enter a GitHub repository URL.",
+    "submitFailed": "Failed to submit evaluator job",
+    "missingJobId": "Missing job ID in response",
+    "jobStatusTitle": "Evaluation Job Status",
+    "jobId": "Job ID",
+    "repoUrl": "Repo URL",
+    "polling": "Polling every 2 seconds...",
+    "decisionSummary": "Decision Summary",
+    "viabilityScore": "Viability Score",
+    "confidence": "Confidence",
+    "suggestedMonetization": "Suggested Monetization",
+    "reasonsDesc": "Generated by the scoring adapter",
+    "noReasons": "No reasons available.",
+    "factorBreakdown": "Factor Breakdown",
+    "factorBreakdownDesc": "Source of the viability score"
+  },
+  "scan": {
+    "runScan": "Run Scan",
+    "running": "Running...",
+    "viewRunResult": "View Run Result",
+    "latestAction": "Latest Scan Action",
+    "latestActionDesc": "Trigger the scan from the UI using the CLI pipeline.",
+    "noResultYet": "No run result yet in this session.",
+    "scanId": "Scan ID",
+    "liveStatus": "Live status",
+    "scanRequestFailed": "Scan request failed",
+    "pollingFailed": "Polling failed: {message}"
+  },
+  "charts": {
+    "factorScore": "Factor score",
+    "noFactorScores": "No factor scores available."
+  }
+}

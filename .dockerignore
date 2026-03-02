@@ -1,0 +1,11 @@
+/node_modules
+/web/node_modules
+/dist
+/.next
+/web/.next
+/.git
+.gitignore
+/output
+/snapshots
+*.log
+.DS_Store

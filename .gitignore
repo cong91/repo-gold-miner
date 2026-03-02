@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+output/*.json
+snapshots/raw/*.jsonl
+snapshots/normalized/*.jsonl

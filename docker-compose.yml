@@ -1,0 +1,57 @@
+services:
+  trendlab-postgres:
+    image: postgres:15-alpine
+    container_name: trendlab-postgres
+    environment:
+      POSTGRES_DB: trendlab
+      POSTGRES_USER: trendlab
+      POSTGRES_PASSWORD: trendlab
+    ports:
+      - "55432:5432"
+    volumes:
+      - trendlab_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trendlab -d trendlab"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  trendlab-web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: trendlab-web
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - HOSTNAME=0.0.0.0
+      - DATABASE_URL=postgresql://trendlab:trendlab@trendlab-postgres:5432/trendlab
+      - TRENDLAB_DATABASE_URL=postgres://trendlab:trendlab@trendlab-postgres:5432/trendlab
+      - TRENDLAB_PROJECT_ROOT=/app
+      - TRENDLAB_EVALUATION_SCRIPT=/app/dist/src/scripts/run-evaluation-job.js
+    depends_on:
+      trendlab-postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cloudflared-trendlab:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-trendlab
+    depends_on:
+      - trendlab-web
+    network_mode: "service:trendlab-web"
+    command:
+      - tunnel
+      - --url
+      - http://localhost:5000
+      - --protocol
+      - http2
+      - run
+      - --token
+      - eyJhIjoiZjY2YTVhOTFlMTdjOWZjMzZhOGY0NWI2NzcyMWRlMDgiLCJ0IjoiNWM3YThiM2ItZmM4My00NWQyLTkxYTctM2ExY2NmMmJkZTM4IiwicyI6ImRISmxibVJzWVdJdGMyVmpjbVYwTFd0bGVTMHlNREkyTFRBekxUQXgifQ==
+    restart: unless-stopped
+
+volumes:
+  trendlab_pgdata:

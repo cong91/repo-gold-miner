@@ -1,0 +1,36 @@
+{
+  "name": "repo-gold-miner",
+  "version": "0.1.0",
+  "description": "Hot Statistic Repo Agent - Phase 1 Data Engine",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/index.ts --mode=scan --limit=20",
+    "dev": "tsx src/index.ts",
+    "test:e2e": "tsx tests/e2e.test.ts",
+    "test:full": "tsx tests/full-pipeline.test.ts",
+    "migrate:json-to-db": "tsx src/scripts/migrate-json-to-postgres.ts"
+  },
+  "keywords": [
+    "github",
+    "trending",
+    "repo-discovery",
+    "typescript",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@types/pg": "^8.18.0",
+    "axios": "^1.8.4",
+    "commander": "^12.1.0",
+    "pg": "^8.19.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
